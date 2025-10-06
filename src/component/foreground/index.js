@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+// import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import "./index.css";
 
@@ -8,26 +8,26 @@ const fadeUp = {
 };
 
 const ParallaxPage = () => {
-  const videoRef = useRef(null);
-  const [showVideo, setShowVideo] = useState(false);
+  // const videoRef = useRef(null);
+  // const [showVideo, setShowVideo] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const triggerPoint = document.getElementById("video-section")?.offsetTop;
-      const scrollY = window.scrollY + window.innerHeight;
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     const triggerPoint = document.getElementById("video-section")?.offsetTop;
+  //     const scrollY = window.scrollY + window.innerHeight;
 
-      if (scrollY >= triggerPoint) {
-        setShowVideo(true);
-        videoRef.current?.play();
-      } else {
-        setShowVideo(false);
-        videoRef.current?.pause();
-      }
-    };
+  //     if (scrollY >= triggerPoint) {
+  //       setShowVideo(true);
+  //       videoRef.current?.play();
+  //     } else {
+  //       setShowVideo(false);
+  //       videoRef.current?.pause();
+  //     }
+  //   };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, []);
 
   return (
     <div>
@@ -104,7 +104,6 @@ const ParallaxPage = () => {
         </motion.p>
       </section>
 
-      {/* Ocean Section */}
       <section className="parallax bg3 section">
         <div className="overlay">
           <motion.h1
@@ -113,7 +112,7 @@ const ParallaxPage = () => {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            Ocean Horizon
+            Nature is Beautiful
           </motion.h1>
           <motion.p
             variants={fadeUp}
@@ -121,13 +120,14 @@ const ParallaxPage = () => {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            The boundless sea, where dreams drift with the waves.
+            The forests are the lungs of our land, purifying the air and giving
+            life to countless species.
           </motion.p>
         </div>
       </section>
 
       {/* Video Section */}
-      <section id="video-section" className="video-section">
+      {/* <section id="video-section" className="video-section">
         {showVideo && (
           <video ref={videoRef} muted loop playsInline>
             <source
@@ -146,6 +146,22 @@ const ParallaxPage = () => {
             Deep Sea Wonders
           </motion.h1>
         </div>
+      </section> */}
+
+      <section className="content">
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          The forests are the lungs of our land, purifying the air and giving
+          life to countless species. They are sanctuaries of biodiversity, home to
+          myriad plants and animals, each playing a vital role in the ecosystem.
+          Walking through a forest, one can feel the pulse of life, hear the
+          rustle of leaves, and witness the intricate web of life that sustains
+          our planet.
+        </motion.p>
       </section>
 
       {/* Final Section */}
